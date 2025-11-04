@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Fresh, Fast, and Delivered to You - Order your favorite fast food online with our easy-to-use ordering system"
+    />
+    <title>Foodie</title>
+
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Poppins:wght@600;700;800&display=swap');
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: 'Nunito Sans', sans-serif;
+        color: hsl(220, 10%, 15%);
+        background-color: hsl(0, 0%, 98%);
+      }
+
+      body.dark {
+        color: hsl(0, 0%, 100%);
+        background-color: hsl(220, 10%, 12%);
+      }
+
+      .transition-ease {
+        transition: all 0.3s ease-in;
+      }
+
+      .cart-drawer {
+        transform: translateX(100%);
+        transition: transform 0.3s ease-in;
+      }
+
+      .cart-drawer.open {
+        transform: translateX(0);
+      }
+
+      .mobile-menu {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease-in;
+      }
+
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+
+      .page-section {
+        display: none;
+      }
+
+      .page-section.active {
+        display: block;
+      }
+
+      .fade-in {
+        animation: fadeIn 0.3s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="globals.css" />
+  </head>
+  <body class="min-h-screen">
+    <!-- Header -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 bg-neutral dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700"
+    >
+      <nav
+        class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between"
+        style="min-height: 64px"
+      >
+        <div class="flex items-center">
+            <a href="./index.html" class="text-decoration-none">
+                <h1 class="text-2xl font-heading font-bold text-primary">Foodie</h1>
+            </a>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center gap-8">
+          <a
+            href="#home"
+            class="nav-link text-neutral-foreground dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-ease cursor-pointer font-normal"
+            data-page="home"
+            >Asosiy</a
+          >
+          <a
+            href="#menu"
+            class="nav-link text-neutral-foreground dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-ease cursor-pointer font-normal"
+            data-page="menu"
+            >Menyu</a
+          >
+          <a
+            href="#order"
+            class="nav-link text-neutral-foreground dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-ease cursor-pointer font-normal"
+            data-page="order"
+            >Buyurtma</a
+          >
+        </div>
+
+        <!-- Right Side Controls -->
+        <div class="flex items-center gap-4">
+          <button
+            id="loginBtn"
+            class="hidden md:block px-6 py-3 bg-primary text-primary-foreground rounded transition-ease hover:bg-[hsl(14,85%,45%)] font-normal text-base"
+          >
+            Login
+          </button>
+
+          <!-- Dark Mode Toggle -->
+          <button
+            id="darkModeToggle"
+            class="p-3 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 transition-ease hover:bg-gray-300 dark:hover:bg-gray-600"
+            aria-label="Toggle dark mode"
+          >
+            <svg
+              class="w-5 h-5 dark-mode-icon-sun"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+              ></path>
+            </svg>
+            <svg
+              class="w-5 h-5 dark-mode-icon-moon hidden"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+              ></path>
+            </svg>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuBtn"
+            class="md:hidden p-3 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100"
+            aria-label="Toggle mobile menu"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobileMenu"
+      class="mobile-menu fixed top-0 left-0 bottom-0 w-64 bg-neutral dark:bg-gray-900 z-40 p-8 pt-24"
+    >
+      <nav class="flex flex-col gap-6">
+        <a
+          href="#home"
+          class="mobile-nav-link text-neutral-foreground dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-ease cursor-pointer font-normal text-lg"
+          data-page="home"
+          >Asosiy</a
+        >
+        <a
+          href="#menu"
+          class="mobile-nav-link text-neutral-foreground dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-ease cursor-pointer font-normal text-lg"
+          data-page="menu"
+          >Menyu</a
+        >
+        <a
+          href="#order"
+          class="mobile-nav-link text-neutral-foreground dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-ease cursor-pointer font-normal text-lg"
+          data-page="order"
+          >Buyurtma</a
+        >
+        <button
+          id="mobileLoginBtn"
+          class="mt-4 px-6 py-3 bg-primary text-primary-foreground rounded transition-ease hover:bg-[hsl(14,85%,45%)] font-normal text-base"
+        >
+          Login
+        </button>
+      </nav>
+    </div>
+
+    <!-- Login Modal -->
+    <div
+      id="loginModal"
+      class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 z-50 flex items-center justify-center p-4"
+    >
+      <div class="bg-neutral dark:bg-gray-800 rounded-lg p-8 max-w-md w-full">
+        <h2
+          class="text-2xl font-heading font-bold text-neutral-foreground dark:text-gray-100 mb-6"
+        >
+          Login
+        </h2>
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label
+              for="email"
+              class="block text-neutral-foreground dark:text-gray-100 mb-2 font-normal"
+              >Email</label
+            >
+            <input
+              type="email"
+              id="email"
+              required=""
+              class="w-full px-4 py-3 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-neutral-foreground dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+          <div>
+            <label
+              for="password"
+              class="block text-neutral-foreground dark:text-gray-100 mb-2 font-normal"
+              >Password</label
+            >
+            <input
+              type="password"
+              id="password"
+              required=""
+              class="w-full px-4 py-3 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-neutral-foreground dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+          <div class="flex gap-4 pt-4">
+            <button
+              type="submit"
+              class="flex-1 px-6 py-3 bg-primary text-primary-foreground rounded transition-ease hover:bg-[hsl(14,85%,45%)] font-normal text-base"
+            >
+              Submit
+            </button>
+            <button
+              type="button"
+              id="cancelLogin"
+              class="flex-1 px-6 py-3 bg-gray-300 dark:bg-gray-600 text-gray-800 dark:text-gray-100 rounded transition-ease hover:bg-gray-400 dark:hover:bg-gray-500 font-normal text-base"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-24">
+      <!-- Home Page -->
+      <section id="home" class="page-section active fade-in">
+        <!-- Hero Section -->
+        <div
+          class="relative min-h-[500px] flex items-center justify-center px-8 py-32"
+          style="
+            background: linear-gradient(
+              135deg,
+              hsl(14, 85%, 55%) 0%,
+              hsl(45, 95%, 60%) 100%
+            );
+          "
+        >
+          <div class="max-w-4xl mx-auto text-center">
+            <h2
+              class="text-5xl md:text-6xl font-heading font-bold text-gray-900 mb-6"
+            >
+              Toza mahsulotlar faqat siz uchun
+            </h2>
+            <p class="text-xl text-gray-900 mb-8 font-normal">
+              Bir necha tugma orqali buyurtma qiling
+            </p>
+            <a
+              href="#menu"
+              data-page="menu"
+              class="inline-block px-8 py-4 bg-secondary text-secondary-foreground rounded transition-ease hover:bg-[hsl(45,95%,50%)] font-normal text-base cursor-pointer"
+            >
+              Menuni ko'rinish
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Categories -->
+        <div class="max-w-7xl mx-auto px-8 py-32">
+          <h3
+            class="text-3xl font-heading font-bold text-neutral-foreground dark:text-gray-100 text-center mb-16"
+          >
+            Kategoriyalarimiz
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Burgers Card -->
+            <a
+              href="#menu"
+              data-page="menu"
+              data-category="burgers"
+              class="category-card block bg-white dark:bg-gray-800 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 transition-ease hover:scale-105 cursor-pointer p-8"
+            >
+              <div
+                class="aspect-video bg-gradient-to-br from-primary to-secondary rounded mb-6 flex items-center justify-center"
+              >
+                <span class="text-6xl">🍔</span>
+              </div>
+              <h4
+                class="text-2xl font-heading font-bold text-neutral-foreground dark:text-gray-100 mb-3"
+              >
+                Burgerlar
+              </h4>
+              <p class="text-gray-600 dark:text-gray-300 font-normal">
+                Shirali, olovda pishirilgan mukammallik
+              </p>
+            </a>
+
+            <!-- Pizza Card -->
+            <a
+              href="#menu"
+              data-page="menu"
+              data-category="pizza"
+              class="category-card block bg-white dark:bg-gray-800 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 transition-ease hover:scale-105 cursor-pointer p-8"
+            >
+              <div
+                class="aspect-video bg-gradient-to-br from-secondary to-tertiary rounded mb-6 flex items-center justify-center"
+              >
+                <span class="text-6xl">🍕</span>
+              </div>
+              <h4
+                class="text-2xl font-heading font-bold text-neutral-foreground dark:text-gray-100 mb-3"
+              >
+                Pitsalar
+              </h4>
+              <p class="text-gray-600 dark:text-gray-300 font-normal">
+                Issiq, shirin va mazali
+              </p>
+            </a>
+
+            <!-- Drinks Card -->
+            <a
+              href="#menu"
+              data-page="menu"
+              data-category="drinks"
+              class="category-card block bg-white dark:bg-gray-800 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 transition-ease hover:scale-105 cursor-pointer p-8"
+            >
+              <div
+                class="aspect-video bg-gradient-to-br from-tertiary to-primary rounded mb-6 flex items-center justify-center"
+              >
+                <span class="text-6xl">🥤</span>
+              </div>
+              <h4
+                class="text-2xl font-heading font-bold text-neutral-foreground dark:text-gray-100 mb-3"
+              >
+                Ichimliklar
+              </h4>
+              <p class="text-gray-600 dark:text-gray-300 font-normal">
+                Har qanday lazzat uchun tetiklantiruvchi ichimliklar
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Menu Page -->
+      <section id="menu" class="page-section">
+        <div class="max-w-7xl mx-auto px-8 py-32">
+          <h2
+            class="text-4xl font-heading font-bold text-neutral-foreground dark:text-gray-100 mb-12"
+          >
+            Bizning Menyu
+          </h2>
+
+          <!-- Filter Bar -->
+          <div class="mb-12 flex flex-col md:flex-row gap-6">
+            <div class="flex gap-4 flex-wrap">
+              <button
+                class="category-filter px-6 py-3 bg-primary text-primary-foreground rounded transition-ease hover:bg-[hsl(14,85%,45%)] font-normal text-base"
+                data-category="all"
+              >
+                Hammasi
+              </button>
+              <button
+                class="category-filter px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded transition-ease hover:bg-gray-300 dark:hover:bg-gray-600 font-normal text-base"
+                data-category="burgers"
+              >
+                Burgerlar
+              </button>
+              <button
+                class="category-filter px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded transition-ease hover:bg-gray-300 dark:hover:bg-gray-600 font-normal text-base"
+                data-category="pizza"
+              >
+                Pitsalar
+              </button>
+              <button
+                class="category-filter px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 rounded transition-ease hover:bg-gray-300 dark:hover:bg-gray-600 font-normal text-base"
+                data-category="drinks"
+              >
+                Ichimliklar
+              </button>
+            </div>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Qidiruv..."
+              class="flex-1 px-4 py-3 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-neutral-foreground dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+
+          <!-- Menu Grid -->
+          <div
+            id="menuGrid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8"
+          >
+            <!-- Menu items will be inserted here by JavaScript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Page -->
+      <section id="order" class="page-section">
+        <div class="max-w-3xl mx-auto px-8 py-32">
+          <h2
+            class="text-4xl font-heading font-bold text-neutral-foreground dark:text-gray-100 mb-12"
+          >
+            Sizning buyurtmalaringiz
+          </h2>
+
+          <!-- Order Summary -->
+          <div
+            id="orderSummary"
+            class="bg-white dark:bg-gray-800 rounded-lg p-8 mb-8 border border-gray-200 dark:border-gray-700"
+          >
+            <h3
+              class="text-2xl font-heading font-bold text-neutral-foreground dark:text-gray-100 mb-6"
+            >
+              Buyurtma xulosasi
+            </h3>
+            <div id="orderItems" class="space-y-4 mb-6">
+              <!-- Order items will be inserted here -->
+            </div>
+            <div class="border-t border-gray-200 dark:border-gray-700 pt-4">
+              <div class="flex justify-between items-center">
+                <span
+                  class="text-xl font-bold text-neutral-foreground dark:text-gray-100"
+                  >Jami:</span
+                >
+                <span id="orderTotal" class="text-2xl font-bold text-primary"
+                  >0.00 so'm</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Form -->
+          <form
+            id="orderForm"
+            class="bg-white dark:bg-gray-800 rounded-lg p-8 border border-gray-200 dark:border-gray-700"
+          >
+            <h3
+              class="text-2xl font-heading font-bold text-neutral-foreground dark:text-gray-100 mb-6"
+            >
+              Delivery Details
+            </h3>
+
+            <div class="space-y-6">
+              <div>
+                <label
+                  for="orderName"
+                  class="block text-neutral-foreground dark:text-gray-100 mb-2 font-normal"
+                  >Full Name</label
+                >
+                <input
+                  type="text"
+                  id="orderName"
+                  required=""
+                  class="w-full px-4 py-3 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-neutral-foreground dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="orderPhone"
+                  class="block text-neutral-foreground dark:text-gray-100 mb-2 font-normal"
+                  >Phone Number</label
+                >
+                <input
+                  type="tel"
+                  id="orderPhone"
+                  required=""
+                  class="w-full px-4 py-3 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-neutral-foreground dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="orderAddress"
+                  class="block text-neutral-foreground dark:text-gray-100 mb-2 font-normal"
+                  >Delivery Address</label
+                >
+                <textarea
+                  id="orderAddress"
+                  required=""
+                  rows="3"
+                  class="w-full px-4 py-3 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-neutral-foreground dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary"
+                ></textarea>
+              </div>
+
+              <div>
+                <label
+                  for="deliveryTime"
+                  class="block text-neutral-foreground dark:text-gray-100 mb-2 font-normal"
+                  >Preferred Delivery Time</label
+                >
+                <select
+                  id="deliveryTime"
+                  required=""
+                  class="w-full px-4 py-3 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-neutral-foreground dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="">Select a time</option>
+                  <option value="asap">As soon as possible</option>
+                  <option value="30min">In 30 minutes</option>
+                  <option value="1hour">In 1 hour</option>
+                  <option value="2hours">In 2 hours</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full px-8 py-4 bg-primary text-primary-foreground rounded transition-ease hover:bg-[hsl(14,85%,45%)] font-normal text-base"
+              >
+                Submit Order
+              </button>
+            </div>
+          </form>
+
+          <!-- Success Message -->
+          <div
+            id="orderSuccess"
+            class="hidden mt-8 bg-tertiary text-tertiary-foreground rounded-lg p-8 text-center"
+          >
+            <h3 class="text-2xl font-heading font-bold mb-4">
+              Order Placed Successfully!
+            </h3>
+            <p class="text-lg font-normal">
+              Thank you for your order. We'll deliver it soon!
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Cart Drawer -->
+    <div
+      id="cartDrawer"
+      class="cart-drawer fixed top-0 right-0 bottom-0 w-full md:w-96 bg-white dark:bg-gray-800 z-40 border-l border-gray-200 dark:border-gray-700 overflow-y-auto"
+    >
+      <div class="p-8">
+        <div class="flex justify-between items-center mb-8">
+          <h3
+            class="text-2xl font-heading font-bold text-neutral-foreground dark:text-gray-100"
+          >
+            Your Cart
+          </h3>
+          <button
+            id="closeCart"
+            class="p-2 rounded hover:bg-gray-100 dark:hover:bg-gray-700 text-neutral-foreground dark:text-gray-100 transition-ease"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="cartItems" class="space-y-4 mb-8">
+          <!-- Cart items will be inserted here -->
+        </div>
+
+        <div class="border-t border-gray-200 dark:border-gray-700 pt-6 mb-6">
+          <div class="flex justify-between items-center mb-6">
+            <span
+              class="text-xl font-bold text-neutral-foreground dark:text-gray-100"
+              >Total:</span
+            >
+            <span id="cartTotal" class="text-2xl font-bold text-primary"
+              >$0.00</span
+            >
+          </div>
+          <a
+            href="#order"
+            data-page="order"
+            class="block w-full px-8 py-4 bg-primary text-primary-foreground rounded transition-ease hover:bg-[hsl(14,85%,45%)] font-normal text-base text-center cursor-pointer"
+          >
+            Proceed to Order
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="bg-gray-100 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 py-12 px-8"
+    >
+      <div class="max-w-7xl mx-auto text-center">
+        <div class="flex flex-wrap justify-center gap-8 mb-6">
+          <a
+            href="#home"
+            class="text-neutral-foreground dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-ease font-normal"
+            >About</a
+          >
+          <a
+            href="#menu"
+            class="text-neutral-foreground dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-ease font-normal"
+            >Contact</a
+          >
+          <a
+            href="#order"
+            class="text-neutral-foreground dark:text-gray-100 hover:text-primary dark:hover:text-primary transition-ease font-normal"
+            >Terms</a
+          >
+        </div>
+        <p class="text-gray-600 dark:text-gray-400 font-normal">
+          © 2024 FastBite. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // Menu Data
+      const menuItems = [
+        {
+          id: 1,
+          name: 'Classic Burger',
+          category: 'burgers',
+          price: 8.99,
+          description: 'Juicy beef patty with fresh toppings',
+        },
+        {
+          id: 2,
+          name: 'Cheese Burger',
+          category: 'burgers',
+          price: 9.99,
+          description: 'Double cheese, double delicious',
+        },
+        {
+          id: 3,
+          name: 'Bacon Burger',
+          category: 'burgers',
+          price: 10.99,
+          description: 'Crispy bacon and special sauce',
+        },
+        {
+          id: 4,
+          name: 'Veggie Burger',
+          category: 'burgers',
+          price: 8.49,
+          description: 'Plant-based patty with fresh veggies',
+        },
+        {
+          id: 5,
+          name: 'Margherita Pizza',
+          category: 'pizza',
+          price: 12.99,
+          description: 'Classic tomato and mozzarella',
+        },
+        {
+          id: 6,
+          name: 'Pepperoni Pizza',
+          category: 'pizza',
+          price: 14.99,
+          description: 'Loaded with pepperoni slices',
+        },
+        {
+          id: 7,
+          name: 'Veggie Supreme',
+          category: 'pizza',
+          price: 13.99,
+          description: 'Fresh vegetables and herbs',
+        },
+        {
+          id: 8,
+          name: 'BBQ Chicken Pizza',
+          category: 'pizza',
+          price: 15.99,
+          description: 'Grilled chicken with BBQ sauce',
+        },
+        {
+          id: 9,
+          name: 'Cola',
+          category: 'drinks',
+          price: 2.49,
+          description: 'Ice-cold refreshment',
+        },
+        {
+          id: 10,
+          name: 'Lemonade',
+          category: 'drinks',
+          price: 2.99,
+          description: 'Fresh squeezed lemonade',
+        },
+        {
+          id: 11,
+          name: 'Iced Tea',
+          category: 'drinks',
+          price: 2.49,
+          description: 'Refreshing iced tea',
+        },
+        {
+          id: 12,
+          name: 'Milkshake',
+          category: 'drinks',
+          price: 4.99,
+          description: 'Creamy and delicious',
+        },
+      ];
+
+      // Cart State
+      let cart = JSON.parse(localStorage.getItem('fastbite-cart') || '[]');
+
+      // Dark Mode
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      const html = document.documentElement;
+      const sunIcon = document.querySelector('.dark-mode-icon-sun');
+      const moonIcon = document.querySelector('.dark-mode-icon-moon');
+
+      // Check saved preference
+      if (localStorage.getItem('fastbite-dark-mode') === 'true') {
+        html.classList.add('dark');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+
+      darkModeToggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        const isDark = html.classList.contains('dark');
+        localStorage.setItem('fastbite-dark-mode', isDark);
+
+        if (isDark) {
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+        } else {
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+        }
+      });
+
+      // Mobile Menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+      });
+
+      // Login Modal
+      const loginBtn = document.getElementById('loginBtn');
+      const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+      const loginModal = document.getElementById('loginModal');
+      const cancelLogin = document.getElementById('cancelLogin');
+      const loginForm = document.getElementById('loginForm');
+
+      loginBtn.addEventListener('click', () => {
+        loginModal.classList.remove('hidden');
+      });
+
+      mobileLoginBtn.addEventListener('click', () => {
+        loginModal.classList.remove('hidden');
+        mobileMenu.classList.remove('open');
+      });
+
+      cancelLogin.addEventListener('click', () => {
+        loginModal.classList.add('hidden');
+      });
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Login functionality would be implemented here');
+        loginModal.classList.add('hidden');
+      });
+
+      // Page Navigation
+      function navigateToPage(pageName) {
+        document.querySelectorAll('.page-section').forEach((section) => {
+          section.classList.remove('active');
+        });
+
+        const targetSection = document.getElementById(pageName);
+        if (targetSection) {
+          targetSection.classList.add('active');
+          targetSection.classList.add('fade-in');
+          setTimeout(() => targetSection.classList.remove('fade-in'), 300);
+        }
+
+        // Update active nav link
+        document
+          .querySelectorAll('.nav-link, .mobile-nav-link')
+          .forEach((link) => {
+            if (link.dataset.page === pageName) {
+              link.classList.add('text-primary');
+            } else {
+              link.classList.remove('text-primary');
+            }
+          });
+
+        // Close mobile menu
+        mobileMenu.classList.remove('open');
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Navigation click handlers
+      document.querySelectorAll('[data-page]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const page = link.dataset.page;
+          navigateToPage(page);
+
+          // Handle category filter
+          if (link.dataset.category) {
+            setTimeout(() => {
+              filterMenu(link.dataset.category);
+            }, 100);
+          }
+        });
+      });
+
+      // Render Menu
+      function renderMenu(items = menuItems) {
+        const menuGrid = document.getElementById('menuGrid');
+        menuGrid.innerHTML = items
+          .map(
+            (item) => `
+        <div class="menu-item bg-white dark:bg-gray-800 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-700 p-6" data-category="${item.category}">
+          <div class="aspect-video bg-gradient-to-br from-primary to-secondary rounded mb-4 flex items-center justify-center">
+            <span class="text-5xl">${getCategoryEmoji(item.category)}</span>
+          </div>
+          <h4 class="text-xl font-heading font-bold text-neutral-foreground dark:text-gray-100 mb-2">${item.name}</h4>
+          <p class="text-gray-600 dark:text-gray-300 mb-4 font-normal">${item.description}</p>
+          <div class="flex items-center justify-between">
+            <span class="text-2xl font-bold text-primary">$${item.price.toFixed(2)}</span>
+            <button class="add-to-cart px-6 py-3 bg-secondary text-secondary-foreground rounded transition-ease hover:bg-[hsl(45,95%,50%)] font-normal text-base" data-id="${item.id}">
+              Add
+            </button>
+          </div>
+        </div>
+      `,
+          )
+          .join('');
+
+        // Add to cart handlers
+        document.querySelectorAll('.add-to-cart').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const itemId = parseInt(btn.dataset.id);
+            addToCart(itemId);
+          });
+        });
+      }
+
+      function getCategoryEmoji(category) {
+        const emojis = {
+          burgers: '🍔',
+          pizza: '🍕',
+          drinks: '🥤',
+        };
+        return emojis[category] || '🍽️';
+      }
+
+      // Filter Menu
+      function filterMenu(category) {
+        const filtered =
+          category === 'all'
+            ? menuItems
+            : menuItems.filter((item) => item.category === category);
+        renderMenu(filtered);
+
+        // Update active filter button
+        document.querySelectorAll('.category-filter').forEach((btn) => {
+          if (btn.dataset.category === category) {
+            btn.classList.remove(
+              'bg-gray-200',
+              'dark:bg-gray-700',
+              'text-gray-800',
+              'dark:text-gray-100',
+            );
+            btn.classList.add('bg-primary', 'text-primary-foreground');
+          } else {
+            btn.classList.remove('bg-primary', 'text-primary-foreground');
+            btn.classList.add(
+              'bg-gray-200',
+              'dark:bg-gray-700',
+              'text-gray-800',
+              'dark:text-gray-100',
+            );
+          }
+        });
+      }
+
+      // Category filter handlers
+      document.querySelectorAll('.category-filter').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterMenu(btn.dataset.category);
+        });
+      });
+
+      // Search functionality
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        const filtered = menuItems.filter(
+          (item) =>
+            item.name.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query),
+        );
+        renderMenu(filtered);
+      });
+
+      // Cart Functions
+      function addToCart(itemId) {
+        const item = menuItems.find((i) => i.id === itemId);
+        const existingItem = cart.find((i) => i.id === itemId);
+
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({ ...item, quantity: 1 });
+        }
+
+        saveCart();
+        renderCart();
+        openCart();
+      }
+
+      function removeFromCart(itemId) {
+        cart = cart.filter((item) => item.id !== itemId);
+        saveCart();
+        renderCart();
+        renderOrderSummary();
+      }
+
+      function updateQuantity(itemId, change) {
+        const item = cart.find((i) => i.id === itemId);
+        if (item) {
+          item.quantity += change;
+          if (item.quantity <= 0) {
+            removeFromCart(itemId);
+          } else {
+            saveCart();
+            renderCart();
+            renderOrderSummary();
+          }
+        }
+      }
+
+      function saveCart() {
+        localStorage.setItem('fastbite-cart', JSON.stringify(cart));
+      }
+
+      function getCartTotal() {
+        return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      }
+
+      function renderCart() {
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+
+        if (cart.length === 0) {
+          cartItems.innerHTML =
+            '<p class="text-gray-600 dark:text-gray-400 text-center py-8 font-normal">Your cart is empty</p>';
+        } else {
+          cartItems.innerHTML = cart
+            .map(
+              (item) => `
+          <div class="flex items-center gap-4 bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+            <div class="flex-1">
+              <h4 class="font-bold text-neutral-foreground dark:text-gray-100 mb-1">${item.name}</h4>
+              <p class="text-sm text-gray-600 dark:text-gray-300 font-normal">$${item.price.toFixed(2)} each</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button class="quantity-btn p-2 bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-100 rounded hover:bg-gray-300 dark:hover:bg-gray-500 transition-ease" data-id="${item.id}" data-change="-1">-</button>
+              <span class="w-8 text-center font-bold text-neutral-foreground dark:text-gray-100">${item.quantity}</span>
+              <button class="quantity-btn p-2 bg-gray-200 dark:bg-gray-600 text-gray-800 dark:text-gray-100 rounded hover:bg-gray-300 dark:hover:bg-gray-500 transition-ease" data-id="${item.id}" data-change="1">+</button>
+            </div>
+            <button class="remove-item p-2 text-primary hover:text-[hsl(14,85%,45%)] transition-ease" data-id="${item.id}">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+          </div>
+        `,
+            )
+            .join('');
+
+          // Add event listeners
+          document.querySelectorAll('.quantity-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              updateQuantity(
+                parseInt(btn.dataset.id),
+                parseInt(btn.dataset.change),
+              );
+            });
+          });
+
+          document.querySelectorAll('.remove-item').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              removeFromCart(parseInt(btn.dataset.id));
+            });
+          });
+        }
+
+        cartTotal.textContent = `$${getCartTotal().toFixed(2)}`;
+      }
+
+      // Cart Drawer
+      const cartDrawer = document.getElementById('cartDrawer');
+      const closeCart = document.getElementById('closeCart');
+
+      function openCart() {
+        cartDrawer.classList.add('open');
+      }
+
+      closeCart.addEventListener('click', () => {
+        cartDrawer.classList.remove('open');
+      });
+
+      // Order Summary
+      function renderOrderSummary() {
+        const orderItems = document.getElementById('orderItems');
+        const orderTotal = document.getElementById('orderTotal');
+
+        if (cart.length === 0) {
+          orderItems.innerHTML =
+            '<p class="text-gray-600 dark:text-gray-400 text-center py-4 font-normal">No items in cart. Please add items from the menu.</p>';
+        } else {
+          orderItems.innerHTML = cart
+            .map(
+              (item) => `
+          <div class="flex justify-between items-center">
+            <div>
+              <span class="font-bold text-neutral-foreground dark:text-gray-100">${item.name}</span>
+              <span class="text-gray-600 dark:text-gray-300 ml-2 font-normal">x${item.quantity}</span>
+            </div>
+            <span class="font-bold text-neutral-foreground dark:text-gray-100">$${(item.price * item.quantity).toFixed(2)}</span>
+          </div>
+        `,
+            )
+            .join('');
+        }
+
+        orderTotal.textContent = `$${getCartTotal().toFixed(2)}`;
+      }
+
+      // Order Form
+      const orderForm = document.getElementById('orderForm');
+      const orderSuccess = document.getElementById('orderSuccess');
+
+      orderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (cart.length === 0) {
+          alert('Please add items to your cart before placing an order.');
+          return;
+        }
+
+        // Show success message
+        orderForm.classList.add('hidden');
+        orderSuccess.classList.remove('hidden');
+
+        // Clear cart
+        cart = [];
+        saveCart();
+        renderCart();
+
+        // Reset form after delay
+        setTimeout(() => {
+          orderForm.reset();
+          orderForm.classList.remove('hidden');
+          orderSuccess.classList.add('hidden');
+          navigateToPage('home');
+        }, 3000);
+      });
+
+      // Initialize
+      renderMenu();
+      renderCart();
+      renderOrderSummary();
+
+      // Update order summary when navigating to order page
+      document.querySelectorAll('[data-page="order"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          setTimeout(renderOrderSummary, 100);
+        });
+      });
+    </script>
+  </body>
+</html>
